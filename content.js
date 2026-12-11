@@ -119,6 +119,14 @@ Object.assign(window.IVANA_CONTENT, {
         "Diamond Trophy Winner, Eugene",
         "World ranking 1"
       ]
+    ],
+    [
+      2025,
+      [
+        "A new event at 35: the triple jump",
+        "Balkan Champion, triple jump",
+        "A new chapter begins"
+      ]
     ]
   ]
 });
