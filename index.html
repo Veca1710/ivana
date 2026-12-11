@@ -1052,4 +1052,66 @@ function stop(){if(t){clearInterval(t);t=null}}
 new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(!mq.matches)return;if(vis){reset();run()}else stop()},{threshold:.35}).observe(frame);
 mq.addEventListener('change',()=>{stop();if(mq.matches){reset();run()}else layers.forEach(l=>{l.style.zIndex='';strips(l).forEach(s=>s.style.removeProperty('--y'))})});
 });
-</script></body></html>
+</script><style>/* v51: phone menu (full-screen overlay) */
+.mnav-btn,.mnav{display:none}
+@media(max-width:760px){
+.top nav{display:none!important}
+.mnav-btn{pointer-events:auto;display:inline-flex;align-items:center;gap:10px;margin-left:auto;background:none;border:0;padding:8px 0;color:inherit;font:inherit;font-size:13px;font-weight:700;letter-spacing:.04em;cursor:pointer}
+.mnav-btn i{display:block;width:22px;height:8px;border-top:2px solid currentColor;border-bottom:2px solid currentColor}
+.mnav{display:flex;flex-direction:column;position:fixed;inset:0;z-index:9999;background:#fff;color:#101214;padding:18px 22px calc(28px + env(safe-area-inset-bottom));overflow-y:auto;opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s .45s}
+.mnav.open{opacity:1;visibility:visible;transform:none;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+.mnav-head{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:700;letter-spacing:.04em;min-height:36px}
+.mnav-close{background:none;border:0;font:inherit;font-weight:700;font-size:13px;color:#101214;padding:8px 0;cursor:pointer}
+.mnav-group{margin-top:clamp(22px,4.5vh,40px)}
+.mnav-label{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:#049dc0;padding-bottom:10px;border-bottom:1px solid rgba(16,18,20,.12)}
+.mnav-group a{display:flex;align-items:baseline;gap:14px;padding:8px 0;color:#101214;text-decoration:none;font-size:clamp(22px,6.3vw,28px);font-weight:800;letter-spacing:-.04em;line-height:1.05;opacity:0;transform:translateY(14px);transition:opacity .4s ease,transform .5s cubic-bezier(.2,.7,.2,1),color .2s}
+.mnav-group a small{font-size:11px;font-weight:700;letter-spacing:.1em;color:#8a9599;min-width:20px}
+.mnav-group a.active{color:#049dc0}
+.mnav.open .mnav-group a{opacity:1;transform:none;transition-delay:calc(var(--d) * 35ms + 80ms)}
+html.mnav-lock,html.mnav-lock body{overflow:hidden}
+}
+</style><script>document.addEventListener('DOMContentLoaded',()=>{const top=document.querySelector('header.top'),nav=top&&top.querySelector('nav');if(!nav)return;
+const links=[...nav.querySelectorAll('a')],split=links.findIndex(a=>a.classList.contains('nav-ch2'));
+const btn=document.createElement('button');btn.type='button';btn.className='mnav-btn';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','mnav');btn.innerHTML='Menu <i aria-hidden="true"></i>';top.append(btn);
+const ov=document.createElement('div');ov.className='mnav';ov.id='mnav';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Sections');
+const name=(top.querySelector(':scope > a')||{}).textContent||'';
+let h=`<div class="mnav-head"><span>${name}</span><button type="button" class="mnav-close">Close ✕</button></div>`,d=0;
+const grp=(label,arr)=>{let s=`<div class="mnav-group"><div class="mnav-label">${label}</div>`;arr.forEach((a,i)=>{const t=a.dataset.short==='II'?'Chapter Two':(a.dataset.short||a.textContent.replace(/^\d+\s*/,''));s+=`<a href="${a.getAttribute('href')}" style="--d:${d++}"><small>${String(i+1).padStart(2,'0')}</small>${t}</a>`});return s+'</div>'};
+h+='<div class="mnav-cols">'+grp('Chapter I',links.slice(0,split<0?links.length:split))+(split>=0?grp('Chapter II',links.slice(split)):'')+'</div>';ov.innerHTML=h;document.body.append(ov);
+const items=[...ov.querySelectorAll('.mnav-group a')];
+const sync=()=>{const act=nav.querySelector('a.active');items.forEach(a=>a.classList.toggle('active',!!act&&a.getAttribute('href')===act.getAttribute('href')))};
+const open=o=>{ov.classList.toggle('open',o);document.documentElement.classList.toggle('mnav-lock',o);btn.setAttribute('aria-expanded',o);if(o){sync();ov.querySelector('.mnav-close').focus()}else btn.focus({preventScroll:true})};
+btn.addEventListener('click',()=>open(true));ov.querySelector('.mnav-close').addEventListener('click',()=>open(false));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('open'))open(false)});
+items.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=document.querySelector(a.getAttribute('href'));open(false);if(t){let n=0;const go=()=>{const d=t.getBoundingClientRect().top;if(Math.abs(d)<3||n++>4)return;scrollTo({top:d+scrollY,behavior:n>1?'instant':'smooth'});setTimeout(go,n>1?250:900)};setTimeout(go,60)}}));
+});
+</script><style>/* v53: header name in Bodoni Moda caps, wide tracking (Velimir's choice) */
+@font-face{font-family:'Bodoni Logo';src:url(assets/fonts/bodoni-logo.woff2) format('woff2');font-weight:500;font-display:swap}
+.top>a:first-child,.mnav-head>span{font-family:'Bodoni Logo','Bodoni Moda',Didot,'Bodoni 72',Georgia,serif!important;font-weight:500!important;text-transform:uppercase;letter-spacing:.26em!important;font-size:12px!important;white-space:nowrap}
+@media(max-width:760px){.top>a:first-child,.mnav-head>span{font-size:13px!important;letter-spacing:.22em!important}}
+</style><style>/* v54 TRIAL: Menu button + overlay on desktop too */
+@media(min-width:761px){
+.top nav{display:none!important}
+.mnav-btn{pointer-events:auto;display:inline-flex;align-items:center;gap:10px;margin-left:auto;background:none;border:0;padding:8px 0;color:inherit;font:inherit;font-size:13px;font-weight:700;letter-spacing:.04em;cursor:pointer}
+.mnav-btn i{display:block;width:22px;height:8px;border-top:2px solid currentColor;border-bottom:2px solid currentColor}
+.mnav{display:flex;flex-direction:column;position:fixed;inset:0;z-index:9999;background:#fff;color:#101214;padding:18px 22px calc(28px + env(safe-area-inset-bottom));overflow-y:auto;opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s .45s}
+.mnav.open{opacity:1;visibility:visible;transform:none;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+.mnav-head{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:700;letter-spacing:.04em;min-height:36px}
+.mnav-close{background:none;border:0;font:inherit;font-weight:700;font-size:13px;color:#101214;padding:8px 0;cursor:pointer}
+.mnav-group{margin-top:clamp(22px,4.5vh,40px)}
+.mnav-label{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:#049dc0;padding-bottom:10px;border-bottom:1px solid rgba(16,18,20,.12)}
+.mnav-group a{display:flex;align-items:baseline;gap:14px;padding:8px 0;color:#101214;text-decoration:none;font-size:clamp(22px,6.3vw,28px);font-weight:800;letter-spacing:-.04em;line-height:1.05;opacity:0;transform:translateY(14px);transition:opacity .4s ease,transform .5s cubic-bezier(.2,.7,.2,1),color .2s}
+.mnav-group a small{font-size:11px;font-weight:700;letter-spacing:.1em;color:#8a9599;min-width:20px}
+.mnav-group a.active{color:#049dc0}
+.mnav.open .mnav-group a{opacity:1;transform:none;transition-delay:calc(var(--d) * 35ms + 80ms)}
+html.mnav-lock,html.mnav-lock body{overflow:hidden}
+
+.mnav-btn{font-size:12px}
+.mnav{padding:22px clamp(24px,4.6vw,66px) 40px}
+.mnav-head{min-height:44px}
+.mnav-cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,110px);margin-top:clamp(30px,7vh,80px)}
+.mnav-group{margin-top:0}
+.mnav-group a{font-size:clamp(30px,3.4vw,52px);padding:clamp(6px,1vh,10px) 0}
+.mnav-group a:hover{color:#049dc0}
+}
+</style></body></html>
