@@ -715,7 +715,7 @@ const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-
 /* ---- roles strips ---- */
 const box=document.querySelector('.c2-roles-scroll'),frame=document.getElementById('roles-frame');
 if(box&&frame){const layers=[...frame.querySelectorAll('.c2-rl')],roller=document.querySelector('.c2-roller'),cards=[...document.querySelectorAll('.c2-role')],dots=[...document.querySelectorAll('#roles-dots i')];let cur=-1;
-function upd2(){if(!mq.matches){layers.forEach(l=>l.querySelectorAll('.c2-rs').forEach(s=>s.style.removeProperty('--y')));return}
+function upd2(){if(!mq.matches)return;
 const r=box.getBoundingClientRect(),p=clamp(-r.top/Math.max(1,box.offsetHeight-innerHeight),0,1),f=p*3.6;
 layers.forEach((l,k)=>{const ss=[...l.querySelectorAll('.c2-rs')];ss.forEach((s,j)=>{if(k===0){s.style.setProperty('--y','0%');return}const q=ease(clamp((f-k+.5)/.55-j*.09,0,1)),dir=j%2?-1:1;s.style.setProperty('--y',((1-q)*101*dir).toFixed(2)+'%')});const z=1.12-.12*clamp(f-k+.5,0,1.4)/1.4;l.querySelectorAll('img').forEach(im=>im.style.setProperty('--z',z.toFixed(4)))});
 const i=clamp(Math.floor(f+.25),0,3);if(i!==cur){cur=i;roller.style.setProperty('--ri',i);cards.forEach((c,j)=>c.classList.toggle('active',j===i))}
@@ -1032,4 +1032,24 @@ let pend=false;function upd(){pend=false;const desk=innerWidth>760&&innerHeight>
  const dn=document.documentElement.classList;if(r.bottom<vh-2){dn.add('car-done');root.style.visibility='hidden';ov.style.visibility='hidden';return}dn.remove('car-done');root.style.visibility='';if(e<=0){ov.style.visibility='hidden';return}const y=big();const pr=pin.getBoundingClientRect();let cx=pr.width*.8,cy=vh*.35;if(y){const b=y.getBoundingClientRect();cx=b.left+b.width/2-pr.left;cy=b.top+b.height/2-pr.top}
  const R=Math.hypot(Math.max(cx,pr.width-cx),Math.max(cy,pr.height-cy))*1.02*io(e);ov.style.visibility='visible';ov.style.clipPath=`circle(${R.toFixed(1)}px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`;if(y)y.style.color=e>0?'#049dc0':''}
 addEventListener('scroll',()=>{if(!pend){pend=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd()});
+</script><style>/* v50: Hero/Idol/Leader/Voice cycles on its own on phones (desktop stays scroll-driven) */
+@media(max-width:760px),(max-height:599px){
+#roles-frame .c2-rl:not(:first-child){display:grid}
+#roles-frame .c2-rl .c2-rs{transition:transform .9s cubic-bezier(.7,0,.2,1) calc(var(--j) * 55ms)}
+#roles-frame .c2-rl.v50-off .c2-rs{transition:none}
+}
+@media(prefers-reduced-motion:reduce){#roles-frame .c2-rl .c2-rs{transition:none!important}}
+</style><script>document.addEventListener('DOMContentLoaded',()=>{const frame=document.getElementById('roles-frame'),roller=document.querySelector('.c2-roller');if(!frame||!roller)return;
+const mq=matchMedia('(max-width:760px),(max-height:599px)'),layers=[...frame.querySelectorAll('.c2-rl')],cards=[...document.querySelectorAll('.c2-role')],dots=[...document.querySelectorAll('#roles-dots i')];
+let i=0,z=1,t=null,vis=false;
+const strips=l=>[...l.querySelectorAll('.c2-rs')];
+function show(k){const wrap=k<i;i=k;if(wrap){roller.style.transition='opacity .35s';roller.style.opacity=0;setTimeout(()=>{roller.style.transition='none';roller.style.setProperty('--ri',k);roller.offsetWidth;roller.style.transition='opacity .35s';roller.style.opacity=1;setTimeout(()=>{roller.style.transition=''},400)},350)}else roller.style.setProperty('--ri',k);cards.forEach((c,j)=>c.classList.toggle('active',j===k));dots.forEach((d,j)=>d.style.setProperty('--f',j<=k?1:0));
+ const l=layers[k];if(!l)return;l.classList.add('v50-off');strips(l).forEach((s,j)=>s.style.setProperty('--y',(j%2?-101:101)+'%'));l.style.zIndex=++z;
+ l.offsetWidth;l.classList.remove('v50-off');requestAnimationFrame(()=>strips(l).forEach(s=>s.style.setProperty('--y','0%')))}
+function reset(){layers.forEach((l,k)=>{l.style.zIndex=k?'':'1';strips(l).forEach((s,j)=>s.style.setProperty('--y',k?(j%2?-101:101)+'%':'0%'))});z=1;i=0;roller.style.setProperty('--ri',0);cards.forEach((c,j)=>c.classList.toggle('active',j===0));dots.forEach((d,j)=>d.style.setProperty('--f',j?0:1))}
+function run(){stop();if(!mq.matches||!vis)return;t=setInterval(()=>show((i+1)%layers.length),2600)}
+function stop(){if(t){clearInterval(t);t=null}}
+new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(!mq.matches)return;if(vis){reset();run()}else stop()},{threshold:.35}).observe(frame);
+mq.addEventListener('change',()=>{stop();if(mq.matches){reset();run()}else layers.forEach(l=>{l.style.zIndex='';strips(l).forEach(s=>s.style.removeProperty('--y'))})});
+});
 </script></body></html>
