@@ -967,7 +967,17 @@ for(let k=0;k<2;k++)names.forEach(n=>{const s=document.createElement('span');if(
 .top.scrolled nav a{opacity:.6}
 .top.scrolled nav a.active,.top.scrolled nav a:hover{opacity:1;color:#049dc0}
 </style><script>(()=>{const t=document.querySelector('.top');if(!t)return;let p=false;const u=()=>{p=false;t.classList.toggle('scrolled',scrollY>40)};addEventListener('scroll',()=>{if(!p){p=true;requestAnimationFrame(u)}},{passive:true});u()})();
-</script><script>(()=>{const c=window.IVANA_CONTENT,$=id=>document.getElementById(id),reduced=matchMedia('(prefers-reduced-motion: reduce)');
+</script><style>/* v45: Four ways = all 4 cards visible, no horizontal scroll */
+#ways-scroll{height:auto!important}
+#ways-scroll .c2-hpin{position:relative!important;top:auto!important;height:auto!important;min-height:0!important;overflow:visible!important}
+#ways-scroll .c2-hprogress{display:none!important}
+#c2-ways{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.2vw,18px);width:auto!important;transform:none!important}
+#c2-ways .c2-way{width:auto!important;height:clamp(420px,34vw,540px)!important;min-height:0!important}
+#c2-ways .c2-way h3{font-size:clamp(20px,1.7vw,28px)}
+#c2-ways .c2-way p{font-size:14px}
+@media(max-width:1100px){#c2-ways{grid-template-columns:repeat(2,minmax(0,1fr))}#c2-ways .c2-way{height:clamp(380px,48vw,480px)!important}}
+@media(max-width:760px){#c2-ways{grid-template-columns:1fr}#c2-ways .c2-way{height:auto!important;min-height:340px!important}}
+</style><script>(()=>{const c=window.IVANA_CONTENT,$=id=>document.getElementById(id),reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),seg=(p,a,b)=>clamp((p-a)/(b-a),0,1),ease=t=>1-Math.pow(1-t,3),inout=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
 document.querySelectorAll('#chapter-two [data-content],.c2 [data-content]').forEach(e=>{if(c[e.dataset.content])e.textContent=c[e.dataset.content]});
@@ -999,7 +1009,7 @@ document.querySelectorAll('video.c2-video').forEach(v=>{v.muted=true;vobs.observ
 
 /* horizontal scroll gallery for the four ways */
 const hs=$('ways-scroll'),hpin=hs.querySelector('.c2-hpin'),track=$('c2-ways'),hbar=hs.querySelector('.c2-hprogress');let over=0,hOn=false,hp=false;
-function hlayout(){hOn=!reduced.matches&&innerWidth>760&&innerHeight>560;if(!hOn){hs.style.height='';track.style.transform='';return}over=Math.max(0,track.scrollWidth-hpin.clientWidth+parseFloat(getComputedStyle(hpin).paddingLeft)*2);hs.style.height=`${hpin.offsetHeight+over}px`;hupdate()}
+function hlayout(){hOn=false;if(!hOn){hs.style.height='';track.style.transform='';return}over=Math.max(0,track.scrollWidth-hpin.clientWidth+parseFloat(getComputedStyle(hpin).paddingLeft)*2);hs.style.height=`${hpin.offsetHeight+over}px`;hupdate()}
 function hupdate(){hp=false;if(!hOn)return;const r=hs.getBoundingClientRect(),q=clamp(-r.top/Math.max(1,hs.offsetHeight-innerHeight),0,1);track.style.transform=`translate3d(${(-over*q).toFixed(1)}px,0,0)`;hbar.style.setProperty('--hp',q.toFixed(3))}
 addEventListener('scroll',()=>{if(!hp){hp=true;requestAnimationFrame(hupdate)}},{passive:true});addEventListener('resize',hlayout);addEventListener('load',hlayout);hlayout();
 })();</script></body></html>
