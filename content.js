@@ -332,5 +332,5 @@ Object.assign(window.IVANA_CONTENT, {
   "dreamSubtitle": "Ivana as your long-term partner, 2027–2030.",
   "dreamQuestion": "Would you like to write the next chapter with Serbia’s most successful female athlete?",
   "dreamClosing": "Be part of the dream team — and let’s make history together.",
-  "socialLinks": [["Instagram", "https://instagram.com/ivanaspanovic"], ["Facebook", "https://facebook.com/IvanaSpanovic"]]
+  "socialLinks": [["Instagram", "https://instagram.com/ivanaspanovic"], ["Facebook", "https://facebook.com/IvanaSpanovic"], ["X", "https://x.com/IvanaSpaNOv1c"]]
 });
