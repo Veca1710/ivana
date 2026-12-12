@@ -115,7 +115,7 @@ Object.assign(window.IVANA_CONTENT, {
       [
         "European Indoor Championships — Bronze",
         "World Champion, Budapest",
-        "National Record 7.14 m (as stated in brochure)",
+        "National Record 7.14 m",
         "Diamond Trophy Winner, Eugene",
         "World ranking 1"
       ]
