@@ -94,7 +94,7 @@ Object.assign(window.IVANA_CONTENT, {
     [
       2021,
       [
-        "4 × Diamond League meeting winner (brochure headline)",
+        "4 × Diamond League meeting winner",
         "Diamond Winner, Rome, Florence",
         "Diamond Winner, DL Galan, Stockholm",
         "Diamond Winner, Lausanne, Athletissima",
