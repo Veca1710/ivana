@@ -159,9 +159,9 @@ Object.assign(window.IVANA_CONTENT, {
       "National Olympic Committee of Serbia"
     ],
     [
-      "2015–2019 · 2021 · 2022",
+      "2015–2020 · 2022",
       "SPORTO Brands",
-      "Winner"
+      "7× winner"
     ],
     [
       "2013–2018",
