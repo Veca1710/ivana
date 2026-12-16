@@ -195,11 +195,14 @@ Object.assign(window.IVANA_CONTENT, {
     ]
   ],
   "sponsors": [
-    "Nike",
-    "Red Bull",
-    "Technogym",
-    "Omega",
-    "VISA"
+    ["Nike", "nike.svg"],
+    ["Red Bull", "redbull.svg"],
+    ["Technogym", "technogym.png"],
+    ["Omega", "omega.svg"],
+    ["VISA", "visa.svg"],
+    ["Powerade", "powerade.png"],
+    ["L’Oréal", "loreal.svg"],
+    ["Honor", "honor.svg"]
   ],
   "sponsorCopy": "As one of the top athletes on the planet, Ivana is constantly present in the media, both in sports and fashion. Her charm, personality and style, and the highest level of professionalism both on the track and off duty, make Ivana very recognizable."
 });
