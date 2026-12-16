@@ -472,6 +472,8 @@ body.ch2 .progress{background:var(--cyan)}
 .c2-stat:before{background:var(--ink);opacity:.25}
 .c2-stat strong{color:var(--cyan)}
 .c2-stat p,.c2-role p,.c2-gain p,.c2-term p,.c2-value p{color:var(--c2-text)}
+.c2-role p+p{margin-top:10px}.c2-role-list{margin:10px 0 0;padding:0;list-style:none;font-size:15px;line-height:1.5;color:var(--c2-text)}.c2-role-list li{padding-left:14px;position:relative}.c2-role-list li:before{content:'';position:absolute;left:0;top:.68em;width:6px;height:1px;background:currentColor}
+
 .c2-statement .c2-lede{color:var(--c2-text)}
 .c2-roles,.c2-marquee,.c2-gain,.c2-value{border-color:var(--c2-line)}
 .c2-role{border-color:var(--c2-line)}
@@ -983,7 +985,7 @@ const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className
 document.querySelectorAll('#chapter-two [data-content],.c2 [data-content]').forEach(e=>{if(c[e.dataset.content])e.textContent=c[e.dataset.content]});
 /* stats */
 c.restartStats.forEach(([n,label,detail],i)=>{const d=el('div','c2-stat c2-reveal');d.style.setProperty('--delay',`${i*110}ms`);const s=el('strong',null,n);s.dataset.value=n;d.append(s,el('b',null,label),el('p',null,detail));$('c2-stats').append(d)});
-c.roles.forEach(([role,title,text],i)=>{const d=el('article','c2-role c2-reveal');d.style.setProperty('--delay',`${i*110}ms`);d.append(el('span',null,role),el('h3',null,title),el('p',null,text));$('c2-roles').append(d)});
+c.roles.forEach(([role,title,text,list],i)=>{const d=el('article','c2-role c2-reveal');d.style.setProperty('--delay',`${i*110}ms`);d.append(el('span',null,role),el('h3',null,title));text.split('\n\n').forEach(t=>d.append(el('p',null,t)));if(list){const u=el('ul','c2-role-list');list.forEach(t=>u.append(el('li',null,t)));d.append(u)}$('c2-roles').append(d)});
 const mq=$('c2-marquee');for(let k=0;k<2;k++)c.trustedBy.forEach(b=>{const s=el('span',null,b);if(k)s.setAttribute('aria-hidden','true');mq.append(s)});
 c.values.forEach(([tag,title,text],i)=>{const d=el('article','c2-value c2-reveal');d.style.setProperty('--delay',`${i*120}ms`);d.append(el('span','c2-tag',tag),el('h3',null,title),el('p',null,text));$('c2-values').append(d)});
 const hover=matchMedia('(hover: hover)'),wayVids=[];c.ways.forEach(([num,tag,title,text],i)=>{const d=el('article','c2-way c2-reveal');d.style.setProperty('--delay',`${i*110}ms`);{const key=['lab','move','talks','next'][i],m=el('div','c2-way-media');m.setAttribute('aria-hidden','true');const v=el('video','c2-way-video');Object.assign(v,{src:`assets/way-${key}.mp4`,poster:`assets/way-${key}.jpg`,muted:true,loop:true,playsInline:true,preload:'metadata'});m.append(v);d.append(m);if(hover.matches){d.addEventListener('mouseenter',()=>{v.muted=true;v.play().catch(()=>{})});d.addEventListener('mouseleave',()=>v.pause())}else wayVids.push(v)}d.append(el('div','c2-way-num',num),el('span',null,tag),el('h3',null,title),el('p',null,text));$('c2-ways').append(d)});

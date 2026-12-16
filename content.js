@@ -303,10 +303,10 @@ Object.assign(window.IVANA_CONTENT, {
   ],
   "restartClosing": "In only her second season in a new event — and still climbing.",
   "roles": [
-    ["Hero", "Proven at the top", "3× World champion, 5× European champion, Olympic medallist, 15 major medals — and still competing at world level."],
+    ["Hero", "Proven at the top", "3× World Champion, 5× European Champion, Olympic medallist and winner of 15 major international medals.\n\n5× Diamond League Trophy winner, with 19 Diamond League meeting victories – the highest number ever recorded by a female long jumper – and still competing at the highest level."],
     ["Idol", "~950K followers", "Instagram 584K · Facebook 296K · X 68K. An idol for girls and active women."],
-    ["Leader", "Trusted by peers", "Elected by Europe’s athletes to represent them, 2026–2030."],
-    ["Voice", "On stage", "Talks on sport and business: leadership, resilience, high performance."]
+    ["Leader", "Trusted by peers", "Elected by Europe’s athletes to represent their voices in the European Athletics Athletes’ Committee (2026–2030), a member of European Athletics Events & Competition Commission and the Sports Commission of the Anti-Doping Agency of Serbia."],
+    ["Voice", "On Stage", "Talks, keynote speeches and panel discussions covering:", ["Leadership & Excellence", "High Performance & Innovation", "Mental Strength & Resilience", "Women in Sport & Empowerment", "Safe Sport & Athlete Wellbeing", "Movement & Community Impact", "The Athlete's Journey"]]
   ],
   "trustedBy": ["Coca-Cola", "Rosa", "Powerade", "Nike", "Red Bull", "Technogym", "Omega", "Visa"],
   "audience": "Active women 25–45, runners, wellness followers, parents and young athletes.",
