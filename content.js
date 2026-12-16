@@ -317,10 +317,10 @@ Object.assign(window.IVANA_CONTENT, {
   ],
   "valuesClosing": "A values-led ambassador with a clean record and long-term credibility.",
   "ways": [
-    ["01", "Product lab", "Co-create the product", "Two decades of run-ups and spikes, now across two jump events. Testing and real feedback on footwear and apparel, side by side with your engineers."],
-    ["02", "Move", "Move with Ivana", "Community runs and an active-women content series on training, recovery and wellbeing."],
+    ["01", "Product lab", "Co-create the product", "Testing and real feedback on footwear and apparel, side by side with your engineers."],
+    ["02", "Move", "Move with Ivana", "Community runs, group training sessions and active-women initiatives, bringing people together through movement. Promoting an active lifestyle, physical wellbeing, confidence and the importance of making movement part of everyday life."],
     ["03", "Talks", "Sport meets business", "Keynotes on leadership, resilience and high performance for your teams, retailers and partners."],
-    ["04", "Next generation", "Sport for all", "Clinics for children and girls in sport — inspiring the athletes who come next."]
+    ["04", "Next generation", "Inspire & Educate", "Sports camps, interactive workshops and educational sessions for children and young athletes. Sharing personal experience and professional knowledge on performance, discipline, resilience, confidence and equal opportunities in sport – inspiring the next generation, especially young girls, to discover their potential."]
   ],
   "gains": [
     ["Proof where it matters", "A world champion still competing at world level validates your product on the biggest stages."],
