@@ -676,14 +676,6 @@ body.ch2 .progress{background:var(--cyan)}
       <div class="c2-ways" id="c2-ways"></div>
     </div>
   </div>
-  <div class="c2-gains">
-    <h3 class="c2-reveal">What a partner gains.</h3>
-    <div class="c2-gains-list" id="c2-gains"></div>
-  </div>
-  <div class="c2-term c2-reveal">
-    <div class="c2-term-line"><i></i><span>2027</span><span>2028</span><span>2029</span><span>2030</span></div>
-    <p data-content="term"></p>
-  </div>
 </section>
 
 <section class="dream c2-dream" id="dream" aria-labelledby="dream-title"><div class="dream-inner"><div class="eyebrow dream-kicker reveal">II.5 / Next step</div><h2 class="dream-title" id="dream-title" aria-label="Let’s make the next move together"><span><b>Let’s make</b></span><span><b style="--delay:130ms">the next move</b></span><span><b style="--delay:260ms">together.</b></span></h2><p class="dream-lead reveal">Ivana as your long-term partner, 2027–2030.</p><div class="dream-rule" aria-hidden="true"><svg viewBox="0 0 1000 42" preserveAspectRatio="none"><path class="dream-axis" d="M0 2H1000"/><path class="dream-ticks" d="M0 2V40M125 2V20M250 2V30M375 2V20M500 2V30M625 2V20M750 2V30M875 2V20M1000 2V40"/></svg><b>7+</b></div><div class="dream-foot reveal"><div><span class="dream-label">Partnership enquiries</span><p class="dream-socials" id="dream-socials"></p></div><a href="#intro">Back to the start <span aria-hidden="true">↑</span></a></div></div></section></main><footer class="footer"><span>IVANA / DIGITAL SPONSORSHIP EXPERIENCE</span><a href="#intro">BACK TO TOP ↑</a></footer>
@@ -988,7 +980,7 @@ c.roles.forEach(([role,title,text,list],i)=>{const d=el('article','c2-role c2-re
 const mq=$('c2-marquee');for(let k=0;k<2;k++)c.trustedBy.forEach(b=>{const s=el('span',null,b);if(k)s.setAttribute('aria-hidden','true');mq.append(s)});
 c.values.forEach(([tag,title,text],i)=>{const d=el('article','c2-value c2-reveal');d.style.setProperty('--delay',`${i*120}ms`);d.append(el('span','c2-tag',tag),el('h3',null,title),el('p',null,text));$('c2-values').append(d)});
 const hover=matchMedia('(hover: hover)'),wayVids=[];c.ways.forEach(([num,tag,title,text],i)=>{const d=el('article','c2-way c2-reveal');d.style.setProperty('--delay',`${i*110}ms`);{const key=['lab','move','talks','next'][i],m=el('div','c2-way-media');m.setAttribute('aria-hidden','true');const v=el('video','c2-way-video');Object.assign(v,{src:`assets/way-${key}.mp4`,poster:`assets/way-${key}.jpg`,muted:true,loop:true,playsInline:true,preload:'metadata'});m.append(v);d.append(m);if(hover.matches){d.addEventListener('mouseenter',()=>{v.muted=true;v.play().catch(()=>{})});d.addEventListener('mouseleave',()=>v.pause())}else wayVids.push(v)}d.append(el('div','c2-way-num',num),el('span',null,tag),el('h3',null,title),el('p',null,text));$('c2-ways').append(d)});
-c.gains.forEach(([t,p],i)=>{const d=el('div','c2-gain c2-reveal');d.style.setProperty('--delay',`${i*100}ms`);d.append(el('b',null,t),el('p',null,p));$('c2-gains').append(d)});
+$('c2-gains')&&c.gains.forEach(([t,p],i)=>{const d=el('div','c2-gain c2-reveal');d.style.setProperty('--delay',`${i*100}ms`);d.append(el('b',null,t),el('p',null,p));$('c2-gains').append(d)});
 const soc=$('dream-socials');c.socialLinks.forEach(([n,u],i)=>{if(i)soc.append(document.createTextNode(' · '));const a=el('a',null,n);a.href=u;a.target='_blank';a.rel='noopener';soc.append(a)});
 /* split headings: each word in a mask */
 function split(h){let n=0;const walk=node=>{[...node.childNodes].forEach(ch=>{if(ch.nodeType===3){const f=document.createDocumentFragment();ch.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(document.createTextNode(w));return}const m=el('span','m'),x=el('span','w',w);x.style.setProperty('--i',n++);m.append(x);f.append(m)});ch.replaceWith(f)}else if(ch.nodeType===1&&ch.tagName!=='BR')walk(ch)})};walk(h);h.classList.add('c2-split','c2-reveal')}
