@@ -258,6 +258,9 @@ Object.assign(window.IVANA_CONTENT, {
 
 Object.assign(window.IVANA_CONTENT, {
   "communityCopy": "Professional athlete with strong records of humanitarian achievements. As an influencer, she speaks with credibility and inspiration. Ivana plays a very active role in promotion of sport, healthy and active life style and supports many charities actions linked to Cancer, Children, Disaster Relief, Education and Good Health. As an ambassador of many projects and non-governmental organisation with a common goal to protect, educate, motivate and inspire youth, she collaborates with Novak Djokovic Foundation, UNICEF and many others…",
+  "communityImpact1": "Beyond her sporting achievements, Ivana is a passionate advocate for sport, healthy lifestyles and positive social change. She uses her public profile to support humanitarian causes and initiatives focused on children, health, cancer awareness, education and disaster relief.",
+  "communityImpact2": "Through collaborations with organisations including the Novak Djokovic Foundation and UNICEF, she contributes to projects that inspire, educate and empower younger generations.",
+  "communityImpact3": "Most recently, Ivana took part in Raising the Bar, an initiative by European Broadcasting Union (EBU) and European Athletics promoting more respectful and balanced media coverage of women in sport.",
   "communityPartners": [
     "Novak Djokovic Foundation",
     "UNICEF"
