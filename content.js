@@ -315,7 +315,7 @@ Object.assign(window.IVANA_CONTENT, {
     ["Voice", "On Stage", "Talks, keynote speeches and panel discussions covering:", ["Leadership & Excellence", "High Performance & Innovation", "Mental Strength & Resilience", "Women in Sport & Empowerment", "Safe Sport & Athlete Wellbeing", "Movement & Community Impact", "The Athlete's Journey"]]
   ],
   "trustedBy": ["Coca-Cola", "Rosa", "Powerade", "Omega", "Red Bull", "Technogym", "Nike", "Visa"],
-  "audience": "Health-conscious and active lifestyle consumers, women and families, running and fitness communities, wellness enthusiasts, and young people inspired by sport and achievement.",
+  "audience": "Everyday runners. Wellness-minded families. Young dreamers. Different starting lines, one shared drive to move forward.",
   "values": [
     ["Clean sport", "A fighter for clean sport", "Member of the Sports Commission of the Anti-Doping Agency of Serbia, and the face of its doping-control education film."],
     ["Respect for women", "Raising the Bar", "One of three Olympians behind the 2026 EBU × European Athletics guidelines for respectful filming of women’s athletics."],
