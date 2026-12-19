@@ -230,6 +230,10 @@ Object.assign(window.IVANA_CONTENT, {
   ],
   "press": [
     {
+      "title": "Harper’s Bazaar",
+      "file": "press-8b.webp"
+    },
+    {
       "title": "Gloria",
       "file": "press-1.webp"
     },
@@ -256,10 +260,6 @@ Object.assign(window.IVANA_CONTENT, {
     {
       "title": "Vogue",
       "file": "press-7b.webp"
-    },
-    {
-      "title": "Harper’s Bazaar",
-      "file": "press-8b.webp"
     }
   ]
 });
