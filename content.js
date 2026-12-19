@@ -252,6 +252,14 @@ Object.assign(window.IVANA_CONTENT, {
     {
       "title": "Cosmopolitan",
       "file": "press-6.webp"
+    },
+    {
+      "title": "Vogue",
+      "file": "press-7.webp"
+    },
+    {
+      "title": "Harper’s Bazaar",
+      "file": "press-8.webp"
     }
   ]
 });
