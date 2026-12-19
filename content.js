@@ -255,11 +255,11 @@ Object.assign(window.IVANA_CONTENT, {
     },
     {
       "title": "Vogue",
-      "file": "press-7.webp"
+      "file": "press-7b.webp"
     },
     {
       "title": "Harper’s Bazaar",
-      "file": "press-8.webp"
+      "file": "press-8b.webp"
     }
   ]
 });
