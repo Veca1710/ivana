@@ -335,7 +335,7 @@ Object.assign(window.IVANA_CONTENT, {
     ["A door to Southeast Europe", "The region’s most recognisable athlete, with a loyal and growing audience."]
   ],
   "term": "Long-term: 2027–2030, in step with her Athletes’ Committee mandate — one ambassador, one story, four years.",
-  "dreamSubtitle": "Ivana as your long-term partner, 2027–2030.",
+  "dreamSubtitle": "Ivana as your long-term partner.",
   "dreamQuestion": "Would you like to write the next chapter with Serbia’s most successful female athlete?",
   "dreamClosing": "Be part of the dream team — and let’s make history together.",
   "socialLinks": [["Instagram", "https://instagram.com/ivanaspanovic"], ["Facebook", "https://facebook.com/IvanaSpanovic"], ["X", "https://x.com/IvanaSpaNOv1c"]]
