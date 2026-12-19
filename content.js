@@ -307,7 +307,7 @@ Object.assign(window.IVANA_CONTENT, {
     ["2", "International medals", "Balkan gold 2025 · Mediterranean Games silver 2026"],
     ["No. 10", "World ranking", "Women’s triple jump"]
   ],
-  "restartClosing": "In only her second season in a new event — and still climbing.",
+  "restartClosing": "Only her second season in a new event, and already world-class.",
   "roles": [
     ["Hero", "Proven at the top", "3× World Champion, 5× European Champion, Olympic medallist and winner of 15 major international medals.\n\n5× Diamond League Trophy winner, with 19 Diamond League meeting victories – the highest number ever recorded by a female long jumper – and still competing at the highest level."],
     ["Idol", "~950K followers", "Instagram 584K · Facebook 296K · X 68K. An idol for girls and active women."],
