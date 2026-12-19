@@ -195,10 +195,10 @@ Object.assign(window.IVANA_CONTENT, {
     ]
   ],
   "sponsors": [
-    ["Nike", "nike.svg"],
+    ["Omega", "omega.svg"],
     ["Red Bull", "redbull.svg"],
     ["Technogym", "technogym.png"],
-    ["Omega", "omega.svg"],
+    ["Nike", "nike.svg"],
     ["VISA", "visa.svg"],
     ["Powerade", "powerade.png"],
     ["L’Oréal", "loreal.svg"],
@@ -314,7 +314,7 @@ Object.assign(window.IVANA_CONTENT, {
     ["Leader", "Trusted by peers", "Elected by Europe’s athletes to represent their voices in the European Athletics Athletes’ Committee (2026–2030), a member of European Athletics Events & Competition Commission and the Sports Commission of the Anti-Doping Agency of Serbia."],
     ["Voice", "On Stage", "Talks, keynote speeches and panel discussions covering:", ["Leadership & Excellence", "High Performance & Innovation", "Mental Strength & Resilience", "Women in Sport & Empowerment", "Safe Sport & Athlete Wellbeing", "Movement & Community Impact", "The Athlete's Journey"]]
   ],
-  "trustedBy": ["Coca-Cola", "Rosa", "Powerade", "Nike", "Red Bull", "Technogym", "Omega", "Visa"],
+  "trustedBy": ["Coca-Cola", "Rosa", "Powerade", "Omega", "Red Bull", "Technogym", "Nike", "Visa"],
   "audience": "Health-conscious and active lifestyle consumers, women and families, running and fitness communities, wellness enthusiasts, and young people inspired by sport and achievement.",
   "values": [
     ["Clean sport", "A fighter for clean sport", "Member of the Sports Commission of the Anti-Doping Agency of Serbia, and the face of its doping-control education film."],
