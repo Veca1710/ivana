@@ -1,4 +1,4 @@
-window.IVANA_CONTENT={surname:'Španović',attribution:'Ivana Španović',sport:'Athletics, Long Jump',club:'AK “Vojvodina”, Serbia',record:7.24,team:[['Goran Obradovic','Coach','coach'],['Dr. Jovan Djurovic','Doctor','doctor'],['Biljana Danicic','PR Manager','pr']],representation:{label:'Athlete’s representative',agency:'RS Sports Management',people:[['Daniel Wessfeldt','representative'],['Stina Funke','stina']]}};
+window.IVANA_CONTENT={surname:'Španović',attribution:'Ivana Španović',sport:'Athletics, Long Jump',club:'AK “Vojvodina”, Serbia',record:7.24,team:[['Goran Obradovic','Coach','coach'],['Dr. Jovan Djurovic','Doctor','doctor'],['Biljana Danicic','PR Manager','pr']],representation:{label:'Athlete’s representative',agency:'JRS Sports',people:[['Daniel Wessfeldt','representative'],['Stina Funke','stina']]}};
 
 Object.assign(window.IVANA_CONTENT, {
   "biography": [
